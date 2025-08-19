@@ -1,0 +1,30 @@
+﻿<Window x:Class="Sequencinator.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Sequencinator.Wpf"
+        mc:Ignorable="d"
+        Title="Sequencinator - Workbook Export" Height="220" Width="520">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Export random Product's 'workbook' column to .xlsx" FontSize="16" FontWeight="SemiBold" />
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,8" VerticalAlignment="Center">
+            <Button x:Name="ExportButton" Content="Load workbook" Width="150" Height="32" Click="OnExportClick" />
+            <Button x:Name="SaveButton" Content="Export .xlsx" Width="120" Height="32" Margin="8,0,0,0" Click="OnSaveClick" IsEnabled="False" />
+            <TextBlock Text="Sheet:" Margin="16,0,4,0" VerticalAlignment="Center" />
+            <ComboBox x:Name="SheetSelector" Width="220" SelectionChanged="OnSheetSelectionChanged" />
+        </StackPanel>
+
+        <DataGrid x:Name="WorkbookGrid" Grid.Row="2" AutoGenerateColumns="True" CanUserAddRows="False" IsReadOnly="True" AutoGeneratingColumn="OnAutoGeneratingColumn" />
+
+        <TextBlock x:Name="StatusText" Grid.Row="3" TextWrapping="Wrap" Foreground="Gray"/>
+    </Grid>
+</Window>

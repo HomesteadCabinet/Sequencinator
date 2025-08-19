@@ -1,0 +1,6 @@
+**/net7.0-windows/
+**/net9.0-windows/
+
+Sequencinator.Wpf/obj/
+
+Sequencinator.App/obj/
